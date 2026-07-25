@@ -1,3 +1,26 @@
+<#
+.SYNOPSIS
+    Windows Security Compliance Audit Tool
+.DESCRIPTION
+    Runs 70+ CIS-aligned security checks against the local Windows machine
+    covering password policy, UAC, LSA, Credential Guard, firewall, SMB,
+    Defender, BitLocker, RDP, file integrity, services, and audit policy.
+    Generates an interactive HTML report with grading and remediation.
+.PARAMETER HTML
+    Generate HTML report (default: always generated).
+.PARAMETER CSV
+    Also export findings as CSV.
+.PARAMETER Quiet
+    Suppress console output (report still generated).
+.PARAMETER ReportPath
+    Directory for output reports (default: .\Reports).
+.PARAMETER BaselinePath
+    Path to file integrity baseline JSON (default: .\baseline.json).
+.EXAMPLE
+    .\SecurityAudit.ps1
+.EXAMPLE
+    .\SecurityAudit.ps1 -CSV -Quiet
+#>
 param(
     [switch]$HTML,
     [switch]$CSV,

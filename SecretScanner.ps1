@@ -1,3 +1,25 @@
+<#
+.SYNOPSIS
+    Secret / sensitive information scanner
+.DESCRIPTION
+    Scans files for 20+ patterns including cloud provider keys, API tokens,
+    private keys, passwords, JWTs, and connection strings. Generates an
+    HTML report with findings grouped by pattern type.
+.PARAMETER Path
+    Directory to scan (default: current directory).
+.PARAMETER ReportDir
+    Directory for HTML report output (default: .\Reports).
+.PARAMETER Recurse
+    Scan subdirectories recursively (default: true).
+.PARAMETER HTML
+    Generate an HTML report.
+.PARAMETER Quiet
+    Suppress console output.
+.EXAMPLE
+    .\SecretScanner.ps1 -Path .\src -HTML
+.EXAMPLE
+    .\SecretScanner.ps1 -Path C:\Projects -Recurse -Quiet
+#>
 param(
     [string]$Path = ".",
     [string]$ReportDir = "$PSScriptRoot\Reports",
