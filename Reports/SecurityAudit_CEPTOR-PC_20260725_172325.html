@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Security Compliance Audit Report - CEPTOR-PC</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',sans-serif; background:#f5f5f5; color:#333; padding:20px; }
+.container { max-width:1200px; margin:0 auto; }
+.header { background:linear-gradient(135deg,#1a237e,#283593); color:white; padding:30px; border-radius:10px; margin-bottom:20px; }
+.header h1 { font-size:28px; }
+.header .meta { margin-top:10px; opacity:0.9; font-size:14px; }
+.grade-section { text-align:center; padding:20px; background:white; border-radius:10px; margin-bottom:20px; box-shadow:0 2px 4px rgba(0,0,0,0.1); }
+.grade { font-size:72px; font-weight:bold; display:inline-block; }
+.score-bar { height:20px; background:#e9ecef; border-radius:10px; margin:10px 0; overflow:hidden; }
+.score-fill { height:100%; border-radius:10px; transition:width 0.5s; background:linear-gradient(90deg,#28a745,#5bc0de); }
+.stats { display:flex; gap:15px; justify-content:center; margin-top:15px; }
+.stat { padding:10px 20px; border-radius:5px; color:white; font-weight:bold; }
+.stat.pass { background:#28a745; }
+.stat.fail { background:#dc3545; }
+.stat.warn { background:#ffc107; color:#333; }
+.category { background:white; border-radius:8px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,0.1); overflow:hidden; }
+.cat-header { padding:15px 20px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:16px; background:#f8f9fa; border-bottom:1px solid #dee2e6; }
+.cat-header:hover { background:#e9ecef; }
+.cat-body { padding:15px; display:none; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; padding:10px; background:#f8f9fa; border-bottom:2px solid #dee2e6; font-size:13px; }
+td { padding:10px; border-bottom:1px solid #eee; font-size:13px; }
+.pass { color:#28a745; font-weight:600; }
+.fail { color:#dc3545; font-weight:600; }
+.warn { color:#ffc107; font-weight:600; }
+.critical { color:#dc3545; font-weight:600; background:#fff5f5; }
+.info { color:#6c757d; }
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+.badge.pass { background:#d4edda; color:#155724; }
+.badge.fail { background:#f8d7da; color:#721c24; }
+.badge.warn { background:#fff3cd; color:#856404; }
+.summary-box { background:white; border-radius:10px; padding:20px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+.summary-box pre { background:#f8f9fa; padding:15px; border-radius:5px; font-size:12px; overflow-x:auto; }
+.footer { text-align:center; padding:20px; color:#6c757d; font-size:12px; }
+@media print { .cat-body { display:block !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Security Compliance Audit Report</h1>
+<div class="meta">
+<strong>Hostname:</strong> CEPTOR-PC | <strong>Date:</strong> 2026-07-25 17:23:25 | <strong>Domain:</strong> Win32_ComputerSystem: CEPTOR-PC (Name = "CEPTOR-PC").Domain
+</div>
+</div>
+
+<div class="grade-section">
+<div class="grade" style="color:#d9534f">D</div>
+<div style="font-size:18px;color:#6c757d;">Compliance Score: 65%</div>
+<div class="score-bar"><div class="score-fill" style="width:65%"></div></div>
+<div class="stats">
+<div class="stat pass">12 Passed</div>
+<div class="stat fail">14 Failed</div>
+<div class="stat warn">7 Warnings</div>
+</div>
+</div>
+
+<div class="summary-box">
+<h3>System Information</h3>
+<pre>OS Name: Microsoft Windows 11 Pro
+Version: 10.0.26200
+Build: 26200
+Architecture: 64-bit
+Install Date: 01/01/2026 00:46:48
+Last Boot: 07/25/2026 17:00:00
+Domain: WORKGROUP
+Manufacturer: Micro-Star International Co., Ltd.
+Model: MS-7D90</pre>
+</div>
+
+        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Password Policy</span>
+                <span class="badges">
+                    <span class="badge pass">0 Pass</span>
+                    <span class="badge warn">0 Warn</span>
+                    <span class="badge fail">7 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>Minimum Password Length >= 8</td><td class='fail'>Fail</td><td>Current: 0 characters (recommended: 8+)</td><td>Set 'Minimum password length' to 8+ via GP or 'net accounts /minpwlen:8'</td></tr>
+<tr><td>Maximum Password Age <= 90 days</td><td class='fail'>Fail</td><td>Current:  days</td><td>Set max password age to 90 days or less</td></tr>
+<tr><td>Minimum Password Age >= 1 day</td><td class='fail'>Fail</td><td>Current:  days</td><td>Set min password age to 1+ days</td></tr>
+<tr><td>Account Lockout Threshold <= 10</td><td class='fail'>Fail</td><td>Current:  attempts</td><td>Set account lockout threshold to 10 or fewer</td></tr>
+<tr><td>Password History >= 24 remembered</td><td class='fail'>Fail</td><td>Current: </td><td>Set 'Enforce password history' to 24+</td></tr>
+<tr><td>Password Complexity Enabled</td><td class='fail'>Fail</td><td>Complexity requirement is disabled</td><td>Enable 'Password must meet complexity requirements'</td></tr>
+<tr><td>Reversible Encryption Disabled</td><td class='fail'>Fail</td><td>Passwords stored with reversible encryption</td><td>Disable 'Store passwords using reversible encryption'</td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Account Security</span>
+                <span class="badges">
+                    <span class="badge pass"> Pass</span>
+                    <span class="badge warn"> Warn</span>
+                    <span class="badge fail">0 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>Guest Account Disabled</td><td class='pass'>Pass</td><td>Guest account is disabled</td><td></td></tr>
+<tr><td>Administrators Group Member Count</td><td class='warning'>Warning</td><td>Number of users in Administrators group: 2</td><td>Review Administrators group and remove unnecessary accounts</td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>User Account Control</span>
+                <span class="badges">
+                    <span class="badge pass">3 Pass</span>
+                    <span class="badge warn">0 Warn</span>
+                    <span class="badge fail"> Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>UAC: Admin Approval Mode (EnableLUA)</td><td class='pass'>Pass</td><td>Compliant</td><td>Set EnableLUA to 1 in HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</td></tr>
+<tr><td>UAC: Admin Prompt (ConsentPromptBehaviorAdmin)</td><td class='fail'>Fail</td><td>Non-compliant (expected: 2)</td><td>Set ConsentPromptBehaviorAdmin to 2 in HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</td></tr>
+<tr><td>UAC: Secure Desktop (PromptOnSecureDesktop)</td><td class='pass'>Pass</td><td>Compliant</td><td>Set PromptOnSecureDesktop to 1 in HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</td></tr>
+<tr><td>UAC: UIAccess Integrity (EnableVirtualization)</td><td class='pass'>Pass</td><td>Compliant</td><td>Set EnableVirtualization to 1 in HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>LSA Protection</span>
+                <span class="badges">
+                    <span class="badge pass">2 Pass</span>
+                    <span class="badge warn">0 Warn</span>
+                    <span class="badge fail"> Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>LSA Running as Protected Process (RunAsPPL)</td><td class='fail'>Fail</td><td>LSA not configured as protected process</td><td>Set HKLM\SYSTEM\CurrentControlSet\Control\LSA\RunAsPPL = 1</td></tr>
+<tr><td>Limit Blank Password Use</td><td class='pass'>Pass</td><td>Remote logons with blank passwords: blocked</td><td></td></tr>
+<tr><td>No LM Hash Storage (NoLMHash)</td><td class='pass'>Pass</td><td>LM hashes: not stored</td><td></td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Credential Guard</span>
+                <span class="badges">
+                    <span class="badge pass">0 Pass</span>
+                    <span class="badge warn"> Warn</span>
+                    <span class="badge fail">0 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>Credential Guard Enabled</td><td class='warning'>Warning</td><td>Credential Guard not fully configured</td><td>Enable Credential Guard via GP or registry</td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Firewall</span>
+                <span class="badges">
+                    <span class="badge pass">3 Pass</span>
+                    <span class="badge warn"> Warn</span>
+                    <span class="badge fail">0 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>Firewall Enabled - Domain</td><td class='pass'>Pass</td><td>Enabled: True | Inbound: NotConfigured | Outbound: NotConfigured</td><td>Enable firewall on Domain profile</td></tr>
+<tr><td>Firewall Enabled - Private</td><td class='pass'>Pass</td><td>Enabled: True | Inbound: NotConfigured | Outbound: NotConfigured</td><td>Enable firewall on Private profile</td></tr>
+<tr><td>Firewall Enabled - Public</td><td class='pass'>Pass</td><td>Enabled: True | Inbound: NotConfigured | Outbound: NotConfigured</td><td>Enable firewall on Public profile</td></tr>
+<tr><td>Inbound Allow Rules Review</td><td class='warning'>Warning</td><td>150 inbound allow rules enabled</td><td>Review inbound rules and restrict unnecessary open ports</td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Network Security</span>
+                <span class="badges">
+                    <span class="badge pass">0 Pass</span>
+                    <span class="badge warn"> Warn</span>
+                    <span class="badge fail">3 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>SMBv1 Protocol Disabled</td><td class='fail'>Fail</td><td>SMB1 state: </td><td>Disable SMB1: Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</td></tr>
+<tr><td>SMB Client Signing Required</td><td class='fail'>Fail</td><td>SMB signing not fully enforced</td><td>Set EnableSecuritySignature=1 and RequireSecuritySignature=1</td></tr>
+<tr><td>LLMNR Disabled</td><td class='fail'>Fail</td><td>LLMNR is enabled (vulnerable to poisoning)</td><td>Set EnableLLMNR=0 in HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient</td></tr>
+<tr><td>Listening Ports Review</td><td class='warning'>Warning</td><td>34 unique listening ports found</td><td></td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Services</span>
+                <span class="badges">
+                    <span class="badge pass">0 Pass</span>
+                    <span class="badge warn">2 Warn</span>
+                    <span class="badge fail"> Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>High-Risk Service: RasAuto</td><td class='warning'>Warning</td><td>RasAuto is not disabled (StartType: Manual)</td><td></td></tr>
+<tr><td>High-Risk Service: RasMan</td><td class='critical'>Critical</td><td>RasMan is running</td><td>Stop and disable: Stop-Service RasMan; Set-Service RasMan -StartupType Disabled</td></tr>
+<tr><td>Running Services Count</td><td class='warning'>Warning</td><td>Total running services: 147</td><td></td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Windows Defender</span>
+                <span class="badges">
+                    <span class="badge pass"> Pass</span>
+                    <span class="badge warn">0 Warn</span>
+                    <span class="badge fail"> Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>Antivirus & Real-Time Protection</td><td class='fail'>Fail</td><td>AV Enabled: True | Real-Time: False | AM Engine: 1.1.26060.3008</td><td></td></tr>
+<tr><td>Signature Up-To-Date</td><td class='pass'>Pass</td><td>Signatures current</td><td></td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>BitLocker</span>
+                <span class="badges">
+                    <span class="badge pass">0 Pass</span>
+                    <span class="badge warn"> Warn</span>
+                    <span class="badge fail">0 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>BitLocker Status</td><td class='warning'>Warning</td><td>BitLocker not configured or not supported</td><td></td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Remote Desktop</span>
+                <span class="badges">
+                    <span class="badge pass"> Pass</span>
+                    <span class="badge warn">0 Warn</span>
+                    <span class="badge fail">0 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>RDP Disabled (if not needed)</td><td class='pass'>Pass</td><td>RDP is disabled</td><td></td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>File Integrity</span>
+                <span class="badges">
+                    <span class="badge pass"> Pass</span>
+                    <span class="badge warn">0 Warn</span>
+                    <span class="badge fail">0 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>Critical Files Hashed</td><td class='pass'>Pass</td><td>SHA256 hashes generated for 1 critical system files</td><td></td></tr>
+</table></div></div>        <div class="category">
+            <div class="cat-header" onclick="toggleCategory(this)">
+                <span>Audit Policy</span>
+                <span class="badges">
+                    <span class="badge pass">0 Pass</span>
+                    <span class="badge warn">0 Warn</span>
+                    <span class="badge fail">0 Fail</span>
+                </span>
+            </div>
+            <div class="cat-body">
+                <table>
+                    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Remediation</th></tr><tr><td>Advanced Audit Categories</td><td class='info'>Info</td><td>Auditing categories: Account Logon, Account Management, Detailed Tracking, DS Access, Logon/Logoff, Object Access, Policy Change, Privilege Use, System</td><td></td></tr>
+</table></div></div>
+
+<div class="summary-box">
+<h3>Top Remediation Priorities</h3>
+<ul><li><strong>Minimum Password Length >= 8:</strong> Set 'Minimum password length' to 8+ via GP or 'net accounts /minpwlen:8'</li>
+<li><strong>Maximum Password Age <= 90 days:</strong> Set max password age to 90 days or less</li>
+<li><strong>Minimum Password Age >= 1 day:</strong> Set min password age to 1+ days</li>
+<li><strong>Account Lockout Threshold <= 10:</strong> Set account lockout threshold to 10 or fewer</li>
+<li><strong>Password History >= 24 remembered:</strong> Set 'Enforce password history' to 24+</li>
+<li><strong>Password Complexity Enabled:</strong> Enable 'Password must meet complexity requirements'</li>
+<li><strong>Reversible Encryption Disabled:</strong> Disable 'Store passwords using reversible encryption'</li>
+<li><strong>UAC: Admin Prompt (ConsentPromptBehaviorAdmin):</strong> Set ConsentPromptBehaviorAdmin to 2 in HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</li>
+<li><strong>LSA Running as Protected Process (RunAsPPL):</strong> Set HKLM\SYSTEM\CurrentControlSet\Control\LSA\RunAsPPL = 1</li>
+<li><strong>SMBv1 Protocol Disabled:</strong> Disable SMB1: Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</li>
+</ul>
+</div>
+
+<div class="footer">
+Generated by SecurityAudit.ps1 | Run with -SaveBaseline to track file integrity
+</div>
+</div>
+<script>
+function toggleCategory(el) {
+    var body = el.nextElementSibling;
+    body.style.display = body.style.display === 'none' ? 'block' : 'none';
+}
+var bodies = document.querySelectorAll('.cat-body');
+for (var i = 0; i < bodies.length; i++) { bodies[i].style.display = 'none'; }
+</script>
+</body>
+</html>
